@@ -1,0 +1,59 @@
+{
+ "name": "doodle sketch deck: cream paper, black wobbly frame, pink accents",
+ "format": "16:9 1920x1080",
+ "colors": [
+  "#FCF8EC",
+  "#111111",
+  "#E4607E",
+  "#F8A0B8",
+  "#FCC6CC",
+  "#FCFCFC",
+  "#F2EAE0"
+ ],
+ "layouts": [
+  "title: big centered heading with a pink brush underline, subtitle in a beige pill, a doodle scene below",
+  "agenda: heading, numbered pink pills with items separated by thin lines, a doodle on the right",
+  "text-picture: heading with underline and pink spark strokes, short text left, doodle right",
+  "points: 3 doodle icons in soft circles with a label and one line each, thin vertical dividers",
+  "steps: 3 icons in circles connected by arrows, step label and one line under each",
+  "chart: simple bar chart on the left, list of results with pink check circles on the right",
+  "table: comparison table with rounded header cells, the chosen option in pink, check and dash marks",
+  "tips: clipboard doodle left, tips in beige pills with pink check circles right",
+  "closing: centered big heading with underline, question pill, doodle hands making a heart"
+ ],
+ "fonts": {
+  "head": "Nunito 900, title case",
+  "body": "Nunito 600/700"
+ },
+ "corners": "rounded; a thick black wobbly frame around each slide (SVG feTurbulence filter)",
+ "decor": "pink spark strokes '///' next to headings, small stars, paper plane, brush underline under headings",
+ "illustration_style": "black line doodle with pink fills, no realistic people",
+ "note": "colors taken with a pipette from the original lossless reference; assets/default-style.jpg is a preview",
+ "sizes": {
+  "title": 160,
+  "heading": 104,
+  "body": 52
+ },
+ "composition": {
+  "title": "title centered, huge, 2 lines, pink brush underline; subtitle in a beige pill; a doodle scene across the bottom half (person at a laptop, books, cup, cat), stars and a paper plane around",
+  "text-picture": "heading top-left with underline and pink sparks; 2-3 short lines on the left half; a large doodle on the right 40% of the slide",
+  "agenda": "heading top-left; 5 numbered pink pills with items and thin dividers on the left 55%; a large clipboard doodle on the right",
+  "points": "heading top-left; 3 large icons in soft circles (about 220 px) across the full width, label and one line under each, thin vertical dividers",
+  "steps": "heading top-left; 3 large icons in circles connected by arrows across the full width, step label and one line under each",
+  "chart": "heading top-left; bar chart with an arrow on the left 45%; checklist with pink check circles on the right",
+  "table": "heading top-left; a wide comparison table with rounded header cells across 85% of the width",
+  "closing": "big centered heading with underline; question pill; large doodle (hands making a heart, cup) in the bottom half"
+ },
+ "graphics": {
+  "visual_share": 0.7,
+  "devices": [
+   "doodle illustration on most slides",
+   "icons in soft circles",
+   "pink brush underline under headings",
+   "pink sparks",
+   "numbered pills",
+   "check circles",
+   "charts"
+  ]
+ }
+}
