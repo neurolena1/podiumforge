@@ -75,6 +75,16 @@ JS = r"""
         if ([x0, x1, y0, y1].filter(v => v < 2).length >= 2 && !(e.innerText || '').trim()) return;  // full-bleed background
         if (x0 < M - 1 || x1 < M - 1 || y0 < 54 - 1 || y1 < MBb - 1) pairs.push('block near the edge (margin <' + M + ' px): ' + ((e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 16) || e.tagName.toLowerCase()));
       }); }
+    { const tails = []; s.querySelectorAll('.card,.box').forEach(c => {  // a plate stretched taller than its content: an empty tail inside it
+        if (c.closest('.stk,.deco,.pat,.bgpat,.nick,aside.notes') || !c.getClientRects().length) return;
+        const q = c.getBoundingClientRect(); if (q.height < 260) return;
+        let low = -1e9; const tw2 = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); let t2;
+        while (t2 = tw2.nextNode()) { if (!t2.textContent.trim() || t2.parentElement.closest('aside.notes')) continue; const rg = document.createRange(); rg.selectNodeContents(t2); const b = rg.getBoundingClientRect().bottom; if (b > low) low = b; }
+        c.querySelectorAll('img,svg').forEach(p => { if (p.parentElement.closest('svg')) return; const b = p.getBoundingClientRect(); if (b.width && b.bottom > low) low = b.bottom; });
+        if (low < -1e8) return;
+        const tail = q.bottom - low; if (tail > Math.max(q.height * .3, 140)) tails.push([Math.round(q.height), Math.round(tail)]);
+      });
+      if (tails.length) { const w = tails.sort((a, b) => b[1] - a[1])[0]; pairs.push('empty plate: ' + tails.length + ' card(s) taller than their content (worst: ' + w[0] + ' px tall, ' + w[1] + ' px empty at the bottom): shrink the card to its content, enlarge the text, or put a picture, icon or big number inside'); } }
     const vis = items.filter(i => !/nick|src|foot/.test(i.cls));
     const sz = new Set(), tw = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); let tn;
     while (tn = tw.nextNode()) { const pe = tn.parentElement; if (tn.textContent.trim() && !pe.closest('aside.notes,.nick,.src,.foot,style,script,svg') && pe.getClientRects().length) sz.add(Math.round(parseFloat(getComputedStyle(pe).fontSize) / 2) * 2); }
