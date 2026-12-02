@@ -12,7 +12,10 @@ from PIL import Image
 args = sys.argv[1:]
 d = Path(args[0]); card = None; nick = None
 CARD = json.loads(Path(args[args.index('--card') + 1]).read_text()) if '--card' in args else {}
-if CARD: card = CARD.get('colors')
+if CARD:
+    card = CARD.get('colors')
+    if isinstance(card, dict): card = list(card.values())  # tolerate {"bg": "#hex"}: the card format is a plain list
+    card = [h for h in (card or []) if isinstance(h, str) and re.fullmatch(r'#[0-9A-Fa-f]{6}', h)]
 if '--nick' in args: nick = args[args.index('--nick') + 1]
 JS = r"""
 () => {
