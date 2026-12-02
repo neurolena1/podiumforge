@@ -12,7 +12,7 @@ One reference = one card = one deck. Do not mix styles.
 2. Otherwise use the default style: `assets/default-card.json` (ready card, no pipette needed) and, to see it, `assets/default-style.jpg`. Say in the reply that the default style was used.
 
 ## Required in the card
-- `colors`: every color that will appear on slides (used by the palette check). Keep the 60-30-10 balance: background ~60%, a secondary structural color ~30%, one accent ~10%. One accent color per slide.
+- `colors`: a LIST of hex strings, `["#F4EFE5", "#22211F"]`, not an object with names: every color that will appear on slides (used by the palette check). Keep the 60-30-10 balance: background ~60%, a secondary structural color ~30%, one accent ~10%. One accent color per slide.
 - `illustration_style`: one value for the whole deck.
 - `layouts`: the layout types you will use (the `data-layout` names in step 4).
 - One heading look for the whole deck: case, alignment, with or without an underline or plate.
